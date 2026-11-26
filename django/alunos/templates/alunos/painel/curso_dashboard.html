@@ -1,0 +1,32 @@
+{% extends 'alunos/painel/base_painel.html' %}
+
+{% block painel_content %}
+
+<div class="d-flex justify-content-between">
+    <div>
+        <h1>Curso</h1>
+        <p>{{ total_cursos }} cursos cadastrados </p>
+
+    </div>
+    <a href="{% url 'alunos:curso_criar' %}" class="btn btn-primary">Novo Curso</a>
+</div>
+
+{% for curso in cursos %}
+
+<article class="card mb-3">
+    <div class="card-body">
+        <h2>{{curso.titulo}}</h2>
+        <p>{{curso.carga_horaria}} horas</p>
+        <!-- id do registro -> pk= chave primaria (primary key)  -->
+    <a href="{% url 'aluno:cursos_editar' curso.pk %}">Editar</a>
+
+    <a href="{% url 'aluno:cursos_excluir' curso.pk %}">Excluir</a>
+
+    </div>
+</article>
+
+{% empty %}
+
+<p> Nenhum curso cadastrado. </p>
+
+{% endblock %}
