@@ -8,7 +8,7 @@ from .models import Curso
 class LoginForm(AuthenticationForm):
     username = forms.CharField(
         label = "Usuário",
-        widgets = forms.TextInput(
+        widget = forms.TextInput(
             attrs = {
                 "class" : "form-control",
                 "placeholder" : "Digite seu usuário",

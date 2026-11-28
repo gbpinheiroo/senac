@@ -24,12 +24,14 @@ from alunos.form import LoginForm
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('',include('alunos.urls')),
+    path('', include('alunos.urls')),
     path('contas/login/',
-        auth_view_LoginView.as_view(
-        authentication_form = LoginForm,
-        template_name="registro/login.html"), name='login'),
-   path("contas/logout/",
+        auth_views.LoginView.as_view(
+            authentication_form=LoginForm,
+            template_name="registro/login.html"
+        ), name='login'),
+    path("contas/logout/",
         auth_views.LogoutView.as_view(),
         name="logout")
 ]
+
