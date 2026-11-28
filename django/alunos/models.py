@@ -10,14 +10,14 @@ class Curso(models.Model):
     #texto curto
     titulo = models.CharField(max_length = 100)
     #texto longo
-    descricao = models.TextField
+    descricao = models.TextField()
     #inteiro positivo
-    carga_horaria = models.PositiveIntegerField
+    carga_horaria = models.PositiveIntegerField()
     #cmapos destinado a vagas
-    vagas = models.PositiveIntegerField
+    vagas = models.PositiveIntegerField()
     #texto com opções
     #definindo as opções de valores do campo
-    STATUS_CHOICES = [("planejado", "Planejado"),
+    STATUS_CHOICES = [("planejado","Planejado"),
                       ("inscricoes","Inscricoes abertas"),
                       ("ativo","Ativo"),
                       ("encerrado","Encerrado"),

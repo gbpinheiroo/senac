@@ -55,12 +55,12 @@ def curso_criar(request):
     else:
         form = CursoForm()
 
-        contexto = {
-            'form': form,
-            'titulo_pagina': 'Novo curso'
-        }
+    contexto = {
+        'form': form,
+        'titulo_pagina': 'Novo curso'
+    }
 
-        return render(request, 'alunos/curso_form.html',contexto)
+    return render(request, 'alunos/curso_form.html',contexto)
 
 # EDITAR CURSOS
 def curso_editar(request, pk):
@@ -74,20 +74,20 @@ def curso_editar(request, pk):
     else:
         form = CursoForm(instance=curso)
 
-        contexto = {
-            'form': form,
-            'titulo_pagina': 'Editar curso'
-        }
+    contexto = {
+        'form': form,
+        'titulo_pagina': 'Editar curso'
+    }
 
-        return render(request, 'alunos/curso_form.html',contexto)
+    return render(request, 'alunos/curso_form.html',contexto)
 
 # DELETAR CURSOS
-def curso_deletar(request):
+def curso_deletar(request, pk):
     curso = get_object_or_404(Curso,pk=pk)
 
     if request.method == 'POST' :
         curso.delete()
         return redirect('alunos:painel_cursos')
-    else:
 
-        return render(request, 'alunos/curso_confirmar_exclusao.html')
+
+    return render(request, 'alunos/curso_confirmar_exclusao.html')
