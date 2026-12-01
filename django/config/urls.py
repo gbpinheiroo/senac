@@ -19,7 +19,6 @@ from django.urls  import path, include
 from django.contrib.auth import views as auth_views
 from alunos.form import LoginForm
 # as_view transforma a view em função que o sistema 
-# 
 
 
 urlpatterns = [
@@ -28,8 +27,8 @@ urlpatterns = [
     path('contas/login/',
         auth_views.LoginView.as_view(
             authentication_form=LoginForm,
-            template_name="registro/login.html"
-        ), name='login'),
+            template_name="alunos/registro/login.html"
+            ), name='login'),
     path("contas/logout/",
         auth_views.LogoutView.as_view(),
         name="logout")

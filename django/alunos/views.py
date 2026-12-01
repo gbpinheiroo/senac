@@ -1,5 +1,9 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpResponse
+from django.contrib.auth.decorators import(
+    login_required, # obrigatorio para o acessar o login
+    permission_required # indica se o user tem permissão para realizar a função
+)
 from .form import CursoForm
 from .models import Curso
 # Create your views here.
@@ -33,6 +37,9 @@ def cursos(request):
 def sobre(request):
     return render(request, 'alunos/sobre.html')
 
+@login_required
+@permission_required('alunos.view_curso', raise_exception=True)
+
 def painel_cursos(request):
      lista_cursos = Curso.objects.order_by('titulo')
 
@@ -45,6 +52,8 @@ def painel_cursos(request):
                    'alunos/painel/cursos_dashboard.html',
                    contexto)
 # CRIAR CURSOS
+@login_required
+@permission_required('alunos.add_curso', raise_exception=True)
 def curso_criar(request):
     if request.method == 'POST' :
          form = CursoForm(request.POST) 
@@ -63,6 +72,8 @@ def curso_criar(request):
     return render(request, 'alunos/curso_form.html',contexto)
 
 # EDITAR CURSOS
+@login_required
+@permission_required('alunos.change_curso', raise_exception=True)
 def curso_editar(request, pk):
     curso = get_object_or_404(Curso,pk=pk)
     if request.method == 'POST' :
@@ -82,6 +93,8 @@ def curso_editar(request, pk):
     return render(request, 'alunos/curso_form.html',contexto)
 
 # DELETAR CURSOS
+@login_required
+@permission_required('alunos.delete_curso', raise_exception=True)
 def curso_deletar(request, pk):
     curso = get_object_or_404(Curso,pk=pk)
 
