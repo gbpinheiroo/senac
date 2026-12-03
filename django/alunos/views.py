@@ -10,28 +10,14 @@ from .models import Curso
 
 
 def inicio(request):
-       lista_cursos = [
-        {'titulo': 'Python para Web', 'carga_horaria': 40, 'categoria':'TI'},
-        {'titulo': 'Django Essencial', 'carga_horaria': 32, 'categoria':'TI'},
-        {'titulo': 'Banco de Dados', 'carga_horaria': 24, 'categoria':'TI'},
-        {'titulo': 'Folha de Pagamento', 'carga_horaria': 24, 'categoria':''},
-    ]
-       lista_cursos = Curso.objects.order_by("titulo")
-       contexto = {'cursos': lista_cursos}
-
-       return render(request,'alunos/cursos.html',contexto)
+    lista_cursos = Curso.objects.order_by("titulo")
+    contexto = {'cursos': lista_cursos}
+    return render(request, 'alunos/inicio.html', contexto)
 
 def cursos(request):
-   lista_cursos = [
-        {'titulo': 'Python para Web', 'carga_horaria': 40, 'categoria':'TI'},
-        {'titulo': 'Django Essencial', 'carga_horaria': 32, 'categoria':'TI'},
-        {'titulo': 'Banco de Dados', 'carga_horaria': 24, 'categoria':'TI'},
-        {'titulo': 'Folha de Pagamento', 'carga_horaria': 24, 'categoria':''},
-    ]
-  
-   contexto = {'cursos': lista_cursos}
-   
-   return render(request, 'alunos/cursos.html', contexto)
+    lista_cursos = Curso.objects.order_by("titulo")
+    contexto = {'cursos': lista_cursos}
+    return render(request, 'alunos/cursos.html', contexto)
 
 
 def sobre(request):
@@ -117,4 +103,4 @@ def detalhe_curso(request, curso_id):
         "turmas_abertas" : turmas_abertas,
     }
 
-    return render(request, "alunos/detalhe_curso", contexto)
+    return render(request, "alunos/detalhe_curso.html", contexto)
