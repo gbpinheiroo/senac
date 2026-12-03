@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Curso
+from .models import Curso, Turma
 
 # Register your models here.
 
@@ -15,4 +15,25 @@ class CursoAdmin(admin.ModelAdmin):
         "data_inicio",
         "nivel",
         "status",
+        "descricao",
+    )
+
+@admin.register(Turma)
+class TurmaAdmin(admin.ModelAdmin):
+    list_display = (
+        "curso",
+        "data_inicio",
+        "horario",
+        "vagas",
+        "status",
+    )
+
+    list_filter = (
+        "status",
+        "curso",
+        "data_inicio"
+    )
+
+    search_fields = (
+        "curso__titulo",
     )

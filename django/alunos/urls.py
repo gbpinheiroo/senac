@@ -12,5 +12,6 @@ urlpatterns = [
     path('painel/curso/novo/',views.curso_criar, name='curso_criar'),
     path('painel/curso/<int:pk>/editar/',views.curso_editar, name='curso_editar'),
     path('painel/curso/<int:pk>/deletar/',views.curso_deletar, name='curso_deletar'),
+    path('cursos/<int:curso_id>/',views.detalhe_curso, name='detalhe_curso')
 ]
 

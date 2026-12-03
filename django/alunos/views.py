@@ -19,7 +19,7 @@ def inicio(request):
        lista_cursos = Curso.objects.order_by("titulo")
        contexto = {'cursos': lista_cursos}
 
-       return render(request,'alunos/inicio.html',contexto)
+       return render(request,'alunos/cursos.html',contexto)
 
 def cursos(request):
    lista_cursos = [
@@ -104,3 +104,17 @@ def curso_deletar(request, pk):
 
 
     return render(request, 'alunos/curso_confirmar_exclusao.html')
+
+
+def detalhe_curso(request, curso_id):
+    #busca o curso
+    curso = get_object_or_404(Curso, pk = curso_id)
+    #busca as turmas do curso e faz um filtro para retornar somente as turmas abertas
+    turmas_abertas = curso.turmas.filter(status = "aberta").order_by("data_inicio","horario")
+
+    contexto = {
+        "curso" : curso,
+        "turmas_abertas" : turmas_abertas,
+    }
+
+    return render(request, "alunos/detalhe_curso", contexto)

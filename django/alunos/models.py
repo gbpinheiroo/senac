@@ -36,3 +36,30 @@ class Curso(models.Model):
     def __str__(self):
         #reescreve o objeto para a forma de texto (converter texto/string)
         return self.titulo
+    
+
+class Turma (models.Model):
+    STATUS_CHOICES = [
+        ("planejada","Planejada"),
+        ("aberta","Aberta"),
+        ("encerrada","Encerrada")
+    ]
+
+    #chave estrangeira que conecta uma entidade com outra
+    curso = models.ForeignKey(
+        Curso,
+        on_delete = models.CASCADE,
+        related_name = "turmas"
+    )
+
+    data_inicio = models.DateField()
+    horario = models.TimeField()
+    vagas = models.PositiveIntegerField()
+    status = models.CharField(
+        max_length = 20,
+        choices = STATUS_CHOICES,
+        default="planejada"
+    )
+
+    def __str__(self):
+        return f'{self.curso.titulo}'

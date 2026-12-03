@@ -1,0 +1,19 @@
+{% extends "alunos/base.html" %}
+
+{% block title %}Acesso negado | Portal de Cursos{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+    <div class="alert theme-warning" role="alert">
+        <h1 class="h3 mb-3">Acesso negado</h1>
+        <p class="mb-4">
+            Sua conta está autenticada, mas não possui permissão
+            para acessar esta área.
+        </p>
+        <a class="btn-solid theme-primary"
+           href="{% url 'alunos:inicio' %}">
+            Voltar para o portal
+        </a>
+    </div>
+</section>
+{% endblock %}

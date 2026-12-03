@@ -19,7 +19,7 @@ Cursos | Portal de Cursos
           <p class="card-text">
             Carga horária: {{ curso.carga_horaria }} horas
           </p>
-          <a class="btn btn-primary" href="#">Saiba mais</a>
+          <a class="btn-solid theme-primary" href="{% url 'alunos:detalhe_curso' curso.id %}">Saiba mais</a>
         </div>
       </article>
     </div>

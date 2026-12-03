@@ -6,12 +6,25 @@
     <div class="container">
         <div class="row g-4">
             <aside class="col-4">
-                <h2>
-                    Painel de Gestão
-                </h2> 
-                <a href="{% url 'alunos:painel_cursos' %}">
-                    Cursos
-                </a>
+                <div class="card painel-menu">
+                    <div class="card-body">
+                        <h2>
+                            Painel do Diretor
+                        </h2>
+                        <p> Olá, {{request.user.username}} </p>
+                    </div>
+                </div>
+                 
+                <nav class="d-grid gap-2">
+                    <a href="{% url 'alunos:painel_cursos' %}" class="btn-solid theme-primary">
+                        Gerenciar Cursos
+                    </a>
+
+                    <a href="{% url 'alunos:inicio' %}" class="btn-solid theme-secondary">
+                        Ver Portal Público
+                    </a>
+                </nav>
+                
 
             </aside>
             <main class="col-8">

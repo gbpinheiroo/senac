@@ -1,0 +1,154 @@
+{% extends "alunos/base.html" %}
+
+{% block title %}
+Detalhes do curso | Portal de Cursos
+{% endblock %}
+
+{% block content %}
+
+<section class="container py-5">
+
+    <a class="btn btn-outline-primary mb-4" href="{% url 'alunos:cursos' %}">
+        Voltar para os cursos
+    </a>
+
+    <div class="row g-4 align-items-stretch">
+
+        <div class="col-lg-8">
+            <article class="card h-100 shadow-sm">
+                <div class="card-body p-4 p-lg-5">
+
+                    <div class="d-flex flex-wrap justify-content-between gap-3 mb-4">
+                        <div>
+                            <p class="text-uppercase fw-semibold text-primary mb-2">
+                                Detalhes do curso
+                            </p>
+
+                            <!-- PASSO 1: mostrar o título do Curso -->
+                            <h1 class="display-6 mb-0">
+                                {{curso.titulo}}
+                            </h1>
+                        </div>
+
+                        <!-- PASSO 2: mostrar o status do Curso -->
+                        <span class="badge bg-primary align-self-start">
+                            {{curso.status}}
+                        </span>
+                    </div>
+
+                    <!-- PASSO 3: mostrar a descrição do Curso -->
+                    <p class="lead mb-4">
+                        {{curso.descricao}}
+                    </p>
+
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <div class="border rounded-3 p-3 h-100">
+                                <p class="text-secondary mb-1">Carga horária</p>
+
+                                <!-- PASSO 4: mostrar a carga horária -->
+                                <p class="h5 mb-0">
+                                    {{curso.carga_horaria}}
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <div class="border rounded-3 p-3 h-100">
+                                <p class="text-secondary mb-1">Nível</p>
+
+                                <!-- PASSO 5: mostrar o nível -->
+                                <p class="h5 mb-0">
+                                    {{curso.nivel}}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </article>
+        </div>
+
+        <div class="col-lg-4">
+            <aside class="card h-100 shadow-sm">
+                <div class="card-body p-4">
+                    <h2 class="h4 mb-3">Como participar</h2>
+
+                    <p class="text-secondary mb-0">
+                        Escolha uma das turmas abertas abaixo para consultar
+                        a data, o horário e a quantidade de vagas.
+                    </p>
+                </div>
+            </aside>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="container pb-5">
+
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+        <div>
+            <p class="text-uppercase fw-semibold text-primary mb-2">
+                Próximas oportunidades
+            </p>
+
+            <h2 class="mb-0">Turmas abertas</h2>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle bg-white shadow-sm">
+            <thead class="table-light">
+                <tr>
+                    <th scope="col">Turma</th>
+                    <th scope="col">Início</th>
+                    <th scope="col">Horário</th>
+                    <th scope="col">Vagas</th>
+                    <th scope="col">Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <!-- PASSO 6: abrir o for das Turmas abertas aqui -->
+
+                {% for turma in turmas_abertas %}
+
+                <tr>
+                    <!-- PASSO 7: mostrar o número da Turma com forloop.counter -->
+                    <th scope="row">{{ forloop.counter }}</th>
+
+                    <!-- PASSO 8: mostrar a data de início -->
+                    <td> {{ turma.data_inicio }}</td>
+
+                    <!-- PASSO 9: mostrar o horário -->
+                    <td> {{ turma.horario }} </td>
+
+                    <!-- PASSO 10: mostrar a quantidade de vagas -->
+                    <td> {{ turma.vagas }} </td>
+
+                    <!-- PASSO 11: mostrar o status da Turma -->
+                    <td>
+                        <span class="badge bg-success"> {{ turma.status }} </span>
+                    </td>
+                </tr>
+
+                <!-- PASSO 12: criar o empty e fechar o for aqui -->
+                {% empty %}
+
+                <tr>
+                    <td colspan="5">
+                        Este curso não possui turma!
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+{% endblock %}

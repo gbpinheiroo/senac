@@ -1,0 +1,159 @@
+/* Desativa a alteração automática pelo tema do computador */
+
+:root {
+    color-scheme: light only;
+  }
+  
+  /* Configuração geral */
+  html,
+  body {
+    background-color: #f4f7fb !important;
+    color: #172033 !important;
+  
+  
+  }
+  
+  /* Banner escuro */
+  .banner {
+    background: linear-gradient(135deg, #123b7a, #351c75) !important;
+  
+    color: #ffffff !important;
+  }
+  
+  .banner h1,
+  .banner h2,
+  .banner h3,
+  .banner p,
+  .banner span {
+    color: #ffffff !important;
+  }
+  
+  /* A classe bg-1 está sendo usada no navbar e na seção de cursos */
+  nav.bg-1,
+  .navbar {
+    background-color: #081a3a !important;
+  }
+  
+  section.bg-1 {
+    background-color: #f3f6fb !important;
+    color: #172033 !important;
+  }
+  
+  section.bg-1 h1,
+  section.bg-1 h2,
+  section.bg-1 h3,
+  section.bg-1 h4,
+  section.bg-1 p {
+    color: #172033 !important;
+  }
+  
+  /* Navbar */
+  .navbar,
+  .navbar-brand,
+  .navbar .nav-link,
+  .navbar span {
+    color: #ffffff !important;
+  }
+  
+  .navbar .nav-link:hover {
+    color: #7dd3fc !important;
+  }
+  
+  /* Cards */
+  .card {
+    color-scheme: light !important;
+    background-color: #ffffff !important;
+    color: #172033 !important;
+  }
+  
+  .card-title {
+    color: #081a3a !important;
+  }
+  
+  .card-text {
+    color: #64748b !important;
+  }
+  
+  .card-body {
+    background-color: #ffffff !important;
+  }
+  
+  /* Seção sobre */
+  .secao-sobre,
+  main section:not(.banner):not(.bg-1) {
+    color: #172033;
+  }
+  
+  .secao-sobre h1,
+  .secao-sobre h2,
+  .secao-sobre h3,
+  .secao-sobre p {
+    color: #172033 !important;
+  }
+  
+  /* Formulários */
+  input,
+  textarea,
+  select,
+  .form-control,
+  .form-select {
+    color-scheme: light !important;
+    background-color: #ffffff !important;
+    color: #172033 !important;
+    -webkit-text-fill-color: #172033 !important;
+    border-color: #adb5bd !important;
+  }
+  
+  input::placeholder,
+  textarea::placeholder {
+    color: #6c757d !important;
+    -webkit-text-fill-color: #6c757d !important;
+    opacity: 1;
+  }
+  
+  input:focus,
+  textarea:focus,
+  select:focus,
+  .form-control:focus,
+  .form-select:focus {
+    background-color: #ffffff !important;
+    color: #172033 !important;
+    -webkit-text-fill-color: #172033 !important;
+    border-color: #0d6efd !important;
+  }
+  
+  option {
+    background-color: #ffffff !important;
+    color: #172033 !important;
+  }
+  
+  /* Footer */
+  footer {
+    background-color: #081a3a !important;
+    color: #ffffff !important;
+  }
+  
+  footer h1,
+  footer h2,
+  footer h3,
+  footer p,
+  footer span,
+  footer a {
+    color: #ffffff !important;
+  }
+  
+  .form-label {
+    color: #172033 !important;
+  }
+  
+  
+  /* O nav interno do dashboard não usa o fundo da navbar principal. */
+  .painel-menu nav {
+      background-color: transparent;
+      color: inherit;
+  }
+  
+  
+  
+  
+  
