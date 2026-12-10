@@ -1,0 +1,92 @@
+{% extends "alunos/base.html" %}
+
+{% block title %}
+Minhas matrículas | Portal de Cursos
+{% endblock %}
+
+{% block content %}
+
+<section class="container py-5">
+
+  <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+    <div>
+      <p class="text-uppercase fw-semibold text-primary mb-2">
+        Área do aluno
+      </p>
+
+      <h1 class="display-6 mb-2">
+        Minhas matrículas
+      </h1>
+
+      <p class="text-secondary mb-0">
+        Consulte os cursos e as turmas vinculados à sua conta.
+      </p>
+    </div>
+
+    <a class="btn btn-outline-primary" href="{% url 'alunos:cursos' %}">
+      Ver outros cursos
+    </a>
+  </div>
+
+  <div class="row g-4">
+
+    <!--
+      CÓDIGO DJANGO DA AULA
+
+      1. Percorrer as matrículas do usuário
+      2. Acessar matrícula.turma e matrícula.turma.curso
+      3. Mostrar data, horário e status
+      4. Criar o estado vazio com a tag empty
+    -->
+    {% for matricula in matriculas %}
+
+    <div class="col-md-6 col-xl-4">
+
+        <article class="card h-100 shadow-sm">
+
+            <div class="card-body p-4">
+
+                <h2>
+
+                    {{matricula.turma.curso.titulo}}
+                </h2>
+
+                <p>
+                    Início: {{matricula.turma.data_inicio|date:"d/m/y"}}
+                </p>
+
+                <p>
+                    Horário: {{matricula.turma.horario|time:"H:i"}}
+                </p>
+
+                <span class="bg-success badge">
+
+                    {{matricula.get_status_display}}
+                </span>
+
+
+
+            </div>
+        </article>
+
+    </div>
+    
+    {% empty %}
+
+    <div class="col-12">
+
+        <div class="alert alert-info">
+
+            Você ainda não possui matrículas!
+        </div>
+    </div>
+
+
+    {% endfor %}
+
+  </div>
+
+</section>
+
+{% endblock %}
+

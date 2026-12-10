@@ -2,18 +2,19 @@
 
 {% block painel_content %}
 
-<div class="d-flex justify-content-between align-items-center">
+<div class="d-flex justify-content-between  align-items-center">
     <div>
-        <h1>Curso</h1>
-        <p>{{ total_cursos }} cursos cadastrados </p>
+        <h1>Cursos</h1>
+        <p>{{ total_cursos }} cursos cadastrados</p>
 
     </div>
 
     {% if perms.alunos.add_curso %}
-    <a href="{% url 'alunos:curso_criar' %}" class="btn-solid theme-primary">Novo Curso</a>
+    <a href="{% url 'alunos:curso_criar' %}" class="btn-solid theme-primary">
+        Novo Curso</a>
     {% endif %}
+   
 </div>
-    
 
 {% for curso in cursos %}
 
@@ -21,25 +22,27 @@
     <div class="card-body">
         <h2>{{curso.titulo}}</h2>
         <p>{{curso.carga_horaria}} horas</p>
+                <!-- id do registro ->pk= chave primária (primary key) -->
 
-        <!-- id do registro -> pk= chave primaria (primary key)  -->
-        {% if perms.alunos.change_curso %}
-        <a href="{% url 'alunos:curso_editar' curso.pk %}" class="btn-outline theme-primary">Editar</a>
-        {% endif %}
+    {% if perms.alunos.change_curso %}          
+    <a class="btn-outline theme-primary" href="{% url 'alunos:curso_editar' curso.pk %}">
+        Editar
+    </a>
+    {% endif %}
 
-        {% if perms.alunos.delete_curso %}
-        <a href="{% url 'alunos:curso_deletar' curso.pk %}" class="btn-outline theme-danger">Excluir</a>
-        {% endif %}
-
-
+    {% if perms.alunos.delete_curso %}  
+    <a  class="btn-outline theme-danger" href="{% url 'alunos:curso_deletar' curso.pk %}">
+        Deletar</a>
     </div>
+    {% endif %}
 </article>
 
 {% empty %}
 
-<p> Nenhum curso cadastrado. </p>
+<p>Nenhum curso cadastrado.</p>
+
+{% endfor %}
 
 
-{%endfor%}
 
 {% endblock %}

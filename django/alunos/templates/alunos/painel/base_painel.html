@@ -3,37 +3,45 @@
 {% block content %}
 
 <section class="container-fluid py-5">
+
     <div class="container">
+
         <div class="row g-4">
             <aside class="col-4">
+
                 <div class="card painel-menu">
                     <div class="card-body">
                         <h2>
-                            Painel do Diretor
+                            Painel do diretor
                         </h2>
-                        <p> Olá, {{request.user.username}} </p>
+                        <p>Olá, {{request.user.username}} </p>
                     </div>
+
+                    <nav class="d-grid gap-2">
+                        <a  class="btn-solid theme-primary" href="{% url 'alunos:painel_cursos' %}">
+                            Gerenciar Cursos
+                        </a>
+                        <a  class="btn-solid theme-secondary" href="{% url 'alunos:inicio' %}">
+                            Ver portal público
+                        </a>
+                    </nav>
                 </div>
-                 
-                <nav class="d-grid gap-2">
-                    <a href="{% url 'alunos:painel_cursos' %}" class="btn-solid theme-primary">
-                        Gerenciar Cursos
-                    </a>
-
-                    <a href="{% url 'alunos:inicio' %}" class="btn-solid theme-secondary">
-                        Ver Portal Público
-                    </a>
-                </nav>
-                
-
+               
+               
+            
             </aside>
-            <main class="col-8">
+
+
+            <main class=" col-8">
                 {% block painel_content %}
-                
+
                 {% endblock %}
+
             </main>
         </div>
     </div>
+
 </section>
+
 
 {% endblock %}

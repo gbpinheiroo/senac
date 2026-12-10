@@ -17,20 +17,24 @@ Including another URLconf
 from django.contrib import admin
 from django.urls  import path, include
 from django.contrib.auth import views as auth_views
-from alunos.form import LoginForm
-# as_view transforma a view em função que o sistema 
+from alunos.form import LoginForm 
+# as_view transforma a view em funcao que o sistema  
+#  URLS consegue invoca e rederiar o nosso template
 
-
+# auth_views.LoginView -> ferramenta resposável por efetuar o login no painel
+# as_view-> Função para usar a ferramenta no urls
+# authentication_form = LoginForm -> indica qual model do login
+# template_name="registro/login.html" -> indicamos a qual template sera renderizado
+ 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include('alunos.urls')),
+    path('',include('alunos.urls')),
     path('contas/login/',
         auth_views.LoginView.as_view(
-            authentication_form=LoginForm,
-            template_name="alunos/registro/login.html"
-            ), name='login'),
+        authentication_form = LoginForm,
+        template_name="registro/login.html" ), name='login'),
     path("contas/logout/",
-        auth_views.LogoutView.as_view(),
-        name="logout")
+         auth_views.LogoutView.as_view(),
+         name="logout")
+   
 ]
-

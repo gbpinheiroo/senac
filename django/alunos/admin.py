@@ -1,12 +1,13 @@
 from django.contrib import admin
-from .models import Curso, Turma
 
+from .models import Curso,Turma, Matricula
 # Register your models here.
+# 
 
-#definindo o que sera mostrado
-#na tabela para visualização do user
+# definindo  oque será mostrado
+#na tabela para visualizacao do user
 @admin.register(Curso)
-#classe que o django se baseara para mostrar os dados
+#classe que o django se baseará para mostrar o dados  
 class CursoAdmin(admin.ModelAdmin):
     list_display=(
         "titulo",
@@ -15,7 +16,7 @@ class CursoAdmin(admin.ModelAdmin):
         "data_inicio",
         "nivel",
         "status",
-        "descricao",
+        "descricao"
     )
 
 @admin.register(Turma)
@@ -28,12 +29,23 @@ class TurmaAdmin(admin.ModelAdmin):
         "status",
     )
 
-    list_filter = (
-        "status",
-        "curso",
-        "data_inicio"
+    list_filter = ("status","curso","data_inicio")
+
+    search_fields=("curso__titulo",)
+
+
+@admin.register(Matricula)
+class MatriculaAdmin(admin.ModelAdmin):
+    list_display  = (
+        "aluno",
+        "turma",
+        "data_matricula",
+        "status"
     )
 
-    search_fields = (
-        "curso__titulo",
-    )
+    list_filter = ("status","turma")
+
+    search_fields = ("aluno__username",)
+
+
+

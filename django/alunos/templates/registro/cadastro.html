@@ -1,0 +1,84 @@
+{% extends "alunos/base.html" %}
+
+{% block title %}
+Cadastrar aluno | Portal de Cursos
+{% endblock %}
+
+{% block content %}
+
+<section class="login-section">
+    <div class="container d-flex justify-content-center">
+
+        <div class="card login-card">
+            <div class="card-body p-4">
+
+                <h1 class="h2 mb-2">
+                    Criar conta de aluno
+                </h1>
+
+                <p class="text-secondary mb-4">
+                    Cadastre-se para acessar os recursos do portal.
+                </p>
+
+                <!--
+          Durante a aula, construiremos aqui:
+
+          1. A tag form
+          2. O csrf_token
+          3. A repetição dos campos
+          4. A exibição dos erros
+          5. O botão de cadastro
+        -->
+
+                <form method="post" novalidate>
+                    {% csrf_token %}
+
+                    {% for field in form %}
+
+                    <div class="mb-3">
+                        <label for="{{field.id_for_label}}">
+                            {{ field.label }}
+                        </label>
+                        {{ field }}
+
+                        {% if field.help_text %}
+
+                        <div class="form-text">
+                            {{ field.help_text|safe}}
+                        </div>
+                        {% endif %}
+
+                        {% for error in form.non_field_erros %}
+
+                        <div class="alert theme-danger">
+                            {{ error }}
+                        </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                    {% endfor %}
+
+                    <button type="submit" class="btn-solid theme-primary">
+                        Criar minha conta
+                    </button>
+
+
+                </form>
+
+                <p class="text-center mt-3 mb-0">
+                    Já possui uma conta?
+
+                    <a href="{% url 'login' %}">
+                        Entrar
+                    </a>
+                </p>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

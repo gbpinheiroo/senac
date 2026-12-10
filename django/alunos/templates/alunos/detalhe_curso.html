@@ -107,30 +107,51 @@ Detalhes do curso | Portal de Cursos
                     <th scope="col">Horário</th>
                     <th scope="col">Vagas</th>
                     <th scope="col">Status</th>
+                    <th scope="col">Ação</th>
                 </tr>
             </thead>
 
             <tbody>
                 <!-- PASSO 6: abrir o for das Turmas abertas aqui -->
-
                 {% for turma in turmas_abertas %}
-
                 <tr>
                     <!-- PASSO 7: mostrar o número da Turma com forloop.counter -->
                     <th scope="row">{{ forloop.counter }}</th>
 
                     <!-- PASSO 8: mostrar a data de início -->
-                    <td> {{ turma.data_inicio }}</td>
+                    <td>{{turma.data_inicio}}</td>
 
                     <!-- PASSO 9: mostrar o horário -->
-                    <td> {{ turma.horario }} </td>
+                    <td>{{ turma.horario }}</td>
 
                     <!-- PASSO 10: mostrar a quantidade de vagas -->
-                    <td> {{ turma.vagas }} </td>
+                    <td>{{turma.vagas}}</td>
 
                     <!-- PASSO 11: mostrar o status da Turma -->
                     <td>
-                        <span class="badge bg-success"> {{ turma.status }} </span>
+                        <span class="badge bg-success">{{ turma.status }}</span>
+                    </td>
+
+                    <td>
+                        {% if request.user.is_authenticated %}
+
+                        <form action="{% url 'alunos:matricular' turma.id %}" method="post">
+                            {% csrf_token %}
+                            <button class="btn-solid btn-primary" type="submit">
+                                Matricular-se
+                            </button>
+                        </form>
+
+                        {% else %}
+
+
+                        <a href="{% url 'login' %}?next={{ request.path }}"
+                         class="btn btn-outline-primary btn-sm">
+
+                            Entrar para matricular-se
+                        </a>
+
+                        {% endif %}
                     </td>
                 </tr>
 
@@ -139,7 +160,8 @@ Detalhes do curso | Portal de Cursos
 
                 <tr>
                     <td colspan="5">
-                        Este curso não possui turma!
+                        Este curso nao possui turma!
+
                     </td>
                 </tr>
 

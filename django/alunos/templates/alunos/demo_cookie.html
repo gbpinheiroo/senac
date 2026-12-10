@@ -1,0 +1,111 @@
+{% extends "alunos/base.html" %}
+
+{% block title %}Demonstração de cookie | Portal de Cursos{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8 col-xl-7">
+
+      <div class="card border-0 shadow-sm">
+        <div class="card-body p-4 p-lg-5">
+
+          <p class="text-uppercase fw-semibold text-primary mb-2">
+            Cookies no Django
+          </p>
+
+          <h1 class="h2 mb-3">
+            Demonstração de cookie
+          </h1>
+
+          <p class="text-secondary mb-4">
+            Esta página mostrará se o navegador já enviou o cookie
+            <code>visitou_portal</code> para o Django.
+          </p>
+
+          <!--
+            DURANTE A AULA — ETAPA 1
+
+            Use a variável primeira_visita para mostrar somente
+            um dos dois alertas abaixo.
+
+            Estrutura que será construída:
+
+            if primeira_visita
+                primeiro alerta
+            else
+                segundo alerta
+            endif
+          -->
+
+          {% if primeira_visita %}
+
+          <div class="alert alert-primary" role="alert">
+            <h2 class="h5 alert-heading">Primeira visita</h2>
+
+            <p class="mb-0">
+              O navegador ainda não enviou o cookie.
+              O Django criará o cookie na resposta atual.
+            </p>
+          </div>
+
+          {% else %}
+
+          <div class="alert alert-success" role="alert">
+            <h2 class="h5 alert-heading">Bem-vindo novamente!</h2>
+
+            <p class="mb-0">
+              O navegador devolveu o cookie para o Django
+              nesta nova requisição.
+            </p>
+          </div>
+
+          {% endif %}
+
+          <div class="border rounded-3 bg-body-tertiary p-3 mt-4">
+            <p class="small text-uppercase fw-semibold text-secondary mb-1">
+              Valor recebido pelo Django
+            </p>
+
+            <p class="fs-5 mb-0">
+              <!--
+                DURANTE A AULA — ETAPA 2
+
+                Exiba aqui a variável cookie_visitou.
+                Utilize o filtro default para mostrar "nenhum"
+                quando o cookie ainda não existir.
+              -->
+
+              <strong>Esse é o valor -> {{cookie_visitou|default:"nenhum"}}</strong>
+            </p>
+          </div>
+
+          <div class="mt-4 pt-3 border-top">
+            <h2 class="h5">O que observar no navegador</h2>
+
+            <ol class="mb-0 ps-3">
+              <li class="mb-2">
+                Abra as Ferramentas do Desenvolvedor.
+              </li>
+
+              <li class="mb-2">
+                Entre em Aplicativo ou Armazenamento.
+              </li>
+
+              <li class="mb-2">
+                Localize o cookie <code>visitou_portal</code>.
+              </li>
+
+              <li>
+                Atualize a página e compare a mensagem exibida.
+              </li>
+            </ol>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+{% endblock %}
