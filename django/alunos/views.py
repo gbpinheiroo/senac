@@ -50,9 +50,11 @@ def sobre(request):
 @permission_required("alunos.view_curso", raise_exception=True)
 def painel_cursos (request):
     lista_cursos = Curso.objects.order_by('titulo')
+    qtd_cursos = lista_cursos.count()
+
     contexto  = {
         'cursos' : lista_cursos,
-        'total_curso' : lista_cursos.count
+        'qtd_curso' : qtd_cursos
  
     }
     return render(request,
@@ -63,7 +65,7 @@ def painel_cursos (request):
 @permission_required("alunos.add_curso", raise_exception=True)
 def curso_criar(request):
     if request.method == 'POST' :
-        form = CursoForm(request.POST)
+        form = CursoForm(request.POST,request.FILES)
 
         if form.is_valid() :
             form.save()
@@ -85,7 +87,7 @@ def curso_editar(request, pk):
 
 
     if request.method == 'POST' :
-        form = CursoForm(request.POST,instance=curso)
+        form = CursoForm(request.POST,request.FILES,instance=curso)
 
         if form.is_valid() :
             form.save()
@@ -109,7 +111,11 @@ def curso_deletar(request,pk):
         curso.delete()
         return redirect('alunos:painel_cursos')
     
-    return render(request,'alunos/curso_confirmar_exclusao.html')
+    contexto = {
+        'curso':curso
+    }
+    
+    return render(request,'alunos/curso_confirmar_exclusao.html', contexto)
 
 
 def detalhe_curso(request,curso_id): 

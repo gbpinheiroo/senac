@@ -26,7 +26,13 @@ Início | Portal de Cursos
   <div class="container">
     <h2>Último Curso Acessado</h2>
     <div class="card">
-      <img src="..." class="card-img-top" alt="...">
+      
+      {% if ultimo_curso.imagem %}
+          
+        <img src="{{ultimo_curso.imagem.url}}" class="card-img-top" alt="...">
+
+      {% endif %}
+
       <div class="card-body">
         <h4 class="card-title">{{ ultimo_curso.titulo }}</h4>
         <p class="card-text">{{ ultimo_curso.carga_horaria}}</p>
@@ -50,6 +56,7 @@ Início | Portal de Cursos
         <div class="card">
 
           {% if curso.imagem %}
+
           <img src="{{curso.imagem.url}}" class="card-img-top" alt="...">
 
           {% endif %}

@@ -38,7 +38,8 @@ class CursoForm(ModelForm):
             'titulo', 'descricao',
             'carga_horaria', 'vagas',
             'data_inicio','nivel',
-            'status'
+            'status',
+            'imagem',
         ]
         labels = {
             'titulo' : 'Titulo',
@@ -47,9 +48,16 @@ class CursoForm(ModelForm):
             'vagas': 'Vagas',
             'data_inicio' : 'Data Início',
             'nivel': 'Nível',
-            'status' : 'Status'
+            'status' : 'Status',
+            'imagem' : 'Imagem do Curso',
         }
         widgets = {
+            "imagem":forms.ClearableFileInput(
+                attrs={
+                    "class":"form-control",
+                    "accept":"image/*"
+                }
+            ),
             'data_inicio': forms.DateInput(
                 attrs={'type': 'date'}
             ),
